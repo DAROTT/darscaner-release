@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Darscaner</title>
+  <meta name="description" content="Privacy Policy for Darscaner Android document scanner app, including data handling, permissions, downloads, releases, and account deletion instructions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fc;
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(148, 163, 184, 0.28);
+      --primary: #0ea5e9;
+      --secondary: #6366f1;
+      --accent: #14b8a6;
+      --pink: #ec4899;
+      --amber: #f59e0b;
+      --gradient-brand: linear-gradient(135deg, #06b6d4 0%, #3b82f6 45%, #8b5cf6 100%);
+      --gradient-cta: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+      --gradient-soft: linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(99, 102, 241, 0.12));
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      --shadow-hover: 0 24px 60px rgba(59, 130, 246, 0.16);
+      --code-bg: rgba(14, 165, 233, 0.11);
+      --code-text: #0369a1;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #070b14;
+        --surface: rgba(15, 23, 42, 0.80);
+        --surface-solid: #0f172a;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: rgba(148, 163, 184, 0.18);
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        --shadow-hover: 0 28px 70px rgba(56, 189, 248, 0.18);
+        --code-bg: rgba(56, 189, 248, 0.15);
+        --code-text: #7dd3fc;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Ambient Background Blobs */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.38;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, #06b6d4, transparent 70%);
+      top: -120px; left: -100px;
+    }
+    .orb-2 {
+      width: 460px; height: 460px;
+      background: radial-gradient(circle, #8b5cf6, transparent 70%);
+      top: 15%; right: -140px;
+      animation-delay: -6s;
+    }
+    .orb-3 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, #14b8a6, transparent 70%);
+      bottom: -100px; left: 25%;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, 28px) scale(1.08); }
+      100% { transform: translate(-25px, 45px) scale(0.95); }
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--gradient-brand);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+    }
+    /* Animated laser scan line across brand icon */
+    .brand-badge::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 8px #ffffff;
+      animation: scanLine 2.4s ease-in-out infinite;
+    }
+    @keyframes scanLine {
+      0%, 100% { top: 4px; opacity: 0.2; }
+      50% { top: 32px; opacity: 1; }
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+    nav a:hover {
+      background: var(--gradient-soft);
+      color: var(--primary);
+    }
+    nav a.active {
+      background: var(--gradient-soft);
+      color: var(--secondary);
+    }
+    nav a.nav-cta {
+      background: var(--gradient-cta);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.32);
+    }
+    nav a.nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(99, 102, 241, 0.45);
+      color: #fff;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 960px;
+      margin: 34px auto 60px;
+      padding: 0 20px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      border-radius: 24px;
+      padding: 40px 36px;
+      margin-bottom: 28px;
+      background: var(--gradient-brand);
+      color: #ffffff;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(14, 165, 233, 0.25);
+      animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.25), transparent 45%),
+                  radial-gradient(circle at 10% 90%, rgba(236, 72, 153, 0.22), transparent 50%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.8);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .hero p {
+      margin: 0 0 24px;
+      max-width: 660px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1.03rem;
+    }
+
+    /* Download & Releases CTA Group */
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      overflow: hidden;
+    }
+    .btn-white {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+    }
+    .btn-white::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -120%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.22), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 3.8s infinite;
+    }
+    @keyframes shimmer {
+      0%, 60% { left: -120%; }
+      100% { left: 160%; }
+    }
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.24);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+    }
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: translateY(-2px);
+    }
+
+    /* Glass Content Card */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 36px;
+      box-shadow: var(--shadow);
+      animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-bar a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .meta-bar a:hover { text-decoration: underline; }
+
+    .highlight-banner {
+      background: var(--gradient-soft);
+      border-left: 4px solid #06b6d4;
+      padding: 18px 20px;
+      border-radius: 14px;
+      margin: 0 0 28px;
+      font-size: 0.98rem;
+    }
+
+    /* Animated Section Blocks */
+    .section-block {
+      margin-top: 28px;
+      padding: 20px 22px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .section-block.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .section-block:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(14, 165, 233, 0.45);
+    }
+
+    .section-block h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+    }
+    .icon-chip {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .c-cyan { background: linear-gradient(135deg, #06b6d4, #0284c7); }
+    .c-violet { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
+    .c-teal { background: linear-gradient(135deg, #14b8a6, #0d9488); }
+    .c-rose { background: linear-gradient(135deg, #f43f5e, #ec4899); }
+    .c-amber { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .c-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    li:last-child { margin-bottom: 0; }
+
+    code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.87em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      word-break: break-word;
+    }
+    a { color: var(--primary); }
+
+    .deletion-box {
+      border: 1px dashed rgba(244, 63, 94, 0.45);
+      background: rgba(244, 63, 94, 0.06);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 10px;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 960px;
+      margin: 0 auto 48px;
+      padding: 0 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    footer a:hover { color: var(--primary); }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 28px 22px; }
+      .card { padding: 24px 18px; }
+      .section-block { padding: 16px 16px; }
+      .cta-group .btn { width: 100%; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .section-block { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-badge">D</span>
+        <span>Darscaner</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a class="active" href="./index.html">Privacy Policy</a>
+        <a href="./terms-and-conditions.html">Terms &amp; Conditions</a>
+        <a class="nav-cta" href="https://github.com/DAROTT/darscaner-release/releases/latest" target="_blank" rel="noopener noreferrer">Download App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="pill"><span class="pulse-dot"></span> Privacy-First Android Scanner</div>
+        <h1>Privacy Policy</h1>
+        <p>
+          Scan, enhance, extract text with offline OCR, and manage PDFs right on your device. Built with zero ads and complete transparency.
+        </p>
+        <div class="cta-group">
+          <a class="btn btn-white" href="https://github.com/DAROTT/darscaner-release/releases/latest" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Latest Release
+          </a>
+          <a class="btn btn-glass" href="https://github.com/DAROTT/darscaner-release/releases" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            All Releases
+          </a>
+          <a class="btn btn-glass" href="https://github.com/DAROTT/darscaner-release" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.73-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .3.2.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            GitHub Repo
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <article class="card">
+      <div class="meta-bar">
+        <span><strong>Effective Date:</strong> December 28, 2026</span>
+        <span><strong>App:</strong> Darscaner</span>
+        <span><strong>Contact:</strong> <a href="mailto:jazzd228@gmail.com">jazzd228@gmail.com</a></span>
+      </div>
+
+      <p class="highlight-banner">
+        <strong>Darscaner</strong> is built with privacy first. Document scanning, edge detection, image enhancement, PDF creation, and ML Kit OCR text extraction run directly on your device.
+      </p>
+
+      <section class="section-block">
+        <h2><span class="icon-chip c-cyan">1</span> Information We Process</h2>
+        <ul>
+          <li><strong>Local Documents &amp; Scans:</strong> Stored privately in your device's internal application storage.</li>
+          <li><strong>Offline OCR Text:</strong> Extracted on-device with Google ML Kit Text Recognition and saved locally in Room Database.</li>
+          <li><strong>Optional Google Sign-In:</strong> When you choose to sign in with Google, Firebase Authentication stores your UID, display name, and email address strictly to authenticate your account.</li>
+          <li><strong>Optional Cloud Sync:</strong> When signed in, lightweight document metadata (title, page count, sync status, and short OCR preview) is stored under your isolated per-user Firestore path, and PDF backups are uploaded strictly to your personal Google Drive <code>DocScan Pro</code> folder using the least-privilege <code>DRIVE_FILE</code> scope.</li>
+        </ul>
+      </section>
+
+      <section class="section-block">
+        <h2><span class="icon-chip c-violet">2</span> Permissions</h2>
+        <ul>
+          <li><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code>: Used only for optional Google Sign-In, Firestore metadata sync, Google Drive backups, and read-only HTTPS release update checks.</li>
+          <li><strong>Zero Broad Media Permissions:</strong> Darscaner does <strong>not</strong> request <code>READ_MEDIA_IMAGES</code>, <code>READ_EXTERNAL_STORAGE</code>, or <code>REQUEST_INSTALL_PACKAGES</code>. Gallery imports use the zero-permission Android Photo Picker.</li>
+        </ul>
+      </section>
+
+      <section class="section-block">
+        <h2><span class="icon-chip c-teal">3</span> Data Sharing &amp; Advertising</h2>
+        <p>
+          Darscaner contains no third-party advertising SDKs, does not sell personal information, and never shares your documents with advertisers or data brokers.
+        </p>
+      </section>
+
+      <section class="section-block" id="account-deletion">
+        <h2><span class="icon-chip c-rose">4</span> Account &amp; Data Deletion</h2>
+        <div class="deletion-box">
+          <p>
+            You can delete individual documents at any time or permanently delete your account, local scans, and Firestore metadata directly inside the app:
+            <strong>Settings &rarr; Legal &amp; Privacy &rarr; Delete Account &amp; Data</strong>, or by emailing
+            <a href="mailto:jazzd228@gmail.com?subject=Darscaner%20Account%20%26%20Data%20Deletion">jazzd228@gmail.com</a>.
+          </p>
+          <p>
+            Files you explicitly exported to your device Downloads folder or uploaded to your personal Google Drive remain under your control in those locations until you remove them there.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2><span class="icon-chip c-amber">5</span> Updates Policy</h2>
+        <p>
+          Google Play builds update exclusively through Google Play In-App Updates. Public release notes hosted in
+          <a href="https://github.com/DAROTT/darscaner-release/releases" target="_blank" rel="noopener noreferrer"><code>darscaner-release</code></a>
+          are read over HTTPS for informational purposes only; Darscaner never sideloads APKs inside the app.
+        </p>
+      </section>
+
+      <section class="section-block">
+        <h2><span class="icon-chip c-blue">6</span> Contact</h2>
+        <p>
+          For privacy questions, support, or data deletion requests, contact <a href="mailto:jazzd228@gmail.com">jazzd228@gmail.com</a>.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Darscaner</span>
+    <div class="footer-links">
+      <a href="https://github.com/DAROTT/darscaner-release/releases/latest" target="_blank" rel="noopener noreferrer">Download App</a>
+      <a href="https://github.com/DAROTT/darscaner-release/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      <a href="./terms-and-conditions.html">Terms &amp; Conditions</a>
+    </div>
+  </footer>
+
+  <script>
+    const blocks = document.querySelectorAll('.section-block');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), idx * 70);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    blocks.forEach((b) => observer.observe(b));
+  </script>
+</body>
+</html>
